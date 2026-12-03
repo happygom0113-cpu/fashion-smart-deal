@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Toss-inspired palette — soft gray canvas, white cards, one blue accent */
+    --background: 340 22% 97%; /* #f9f5f6 웜 아이보리 */
+    --foreground: 336 20% 12%; /* #241a1e 차콜 플럼 */
+
+    --surface: 0 0% 100%;
+    --surface-muted: 340 20% 97.6%; /* #faf6f7 */
+    --surface-sunken: 340 20% 96%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 336 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 336 20% 12%;
+
+    --primary: 336 47% 33%; /* #7c2c49 플럼 로즈 */
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 339 52% 95.5%; /* #fbeef2 */
+    --primary-soft-strong: 339 50% 92%;
+    --primary-glow: 350 60% 66%;
+
+    --secondary: 340 20% 96%;
+    --secondary-foreground: 336 20% 12%;
+
+    --muted: 340 20% 97.6%;
+    --muted-foreground: 332 8% 45%; /* #7a6e73 */
+
+    --accent: 339 52% 95.5%;
+    --accent-foreground: 336 47% 33%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 340 12% 90%; /* #e9e2e5 */
+    --input: 340 12% 90%;
+    --ring: 336 47% 33%;
+
+    --success: 142 71% 45%;
+    --warning: 25 95% 53%;
+
+    --radius: 1.5rem;
+
+    /* Category accents */
+    --cat-domestic: 340 48% 38%;
+    --cat-global: 268 26% 34%;
+    --cat-shoes: 22 24% 33%;
+
+    /* Elevation — soft and wide, never hard-edged */
+    --shadow-xs: 0 1px 2px hsl(220 40% 12% / 0.03);
+    --shadow-card: 0 1px 2px hsl(220 40% 12% / 0.03), 0 6px 20px -10px hsl(220 40% 12% / 0.1);
+    --shadow-sm: var(--shadow-card);
+    --shadow-md: 0 4px 16px -6px hsl(220 40% 12% / 0.08), 0 2px 4px -2px hsl(220 40% 12% / 0.04);
+    --shadow-lg: 0 16px 40px -12px hsl(220 40% 12% / 0.12);
+    --shadow-float: 0 2px 6px hsl(220 40% 12% / 0.04), 0 16px 40px -18px hsl(220 40% 12% / 0.22);
+    --shadow-primary: 0 8px 24px -8px hsl(var(--primary) / 0.35);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 210 30% 96%;
+
+    --surface: 220 18% 12%;
+    --surface-muted: 220 16% 16%;
+    --surface-sunken: 220 20% 10%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 210 30% 96%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 210 30% 96%;
+
+    --primary: 340 52% 62%;
+    --primary-foreground: 340 20% 8%;
+    --primary-soft: 340 30% 20%;
+    --primary-soft-strong: 215 55% 25%;
+
+    --secondary: 220 16% 16%;
+    --secondary-foreground: 210 30% 96%;
+
+    --muted: 220 16% 16%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 215 55% 20%;
+    --accent-foreground: 210 30% 96%;
+
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 210 30% 96%;
+
+    --border: 220 14% 22%;
+    --input: 220 14% 22%;
+    --ring: 340 52% 62%;
+
+    --cat-domestic: 340 52% 66%;
+    --cat-global: 268 30% 68%;
+    --cat-shoes: 22 30% 66%;
+
+    --shadow-xs: 0 1px 2px hsl(0 0% 0% / 0.4);
+    --shadow-card: 0 1px 2px hsl(0 0% 0% / 0.35), 0 6px 20px -10px hsl(0 0% 0% / 0.5);
+    --shadow-sm: var(--shadow-card);
+    --shadow-md: 0 4px 16px -6px hsl(0 0% 0% / 0.5);
+    --shadow-lg: 0 16px 40px -12px hsl(0 0% 0% / 0.6);
+    --shadow-float: 0 2px 6px hsl(0 0% 0% / 0.4), 0 16px 40px -18px hsl(0 0% 0% / 0.7);
+    --shadow-primary: 0 8px 24px -8px hsl(var(--primary) / 0.45);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+      system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'tnum', 'ss01';
+    letter-spacing: -0.011em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    touch-action: pan-x pan-y;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Mobile-first base typography */
+  h1, h2, h3 { letter-spacing: -0.024em; }
+
+  /* Keep native date inputs from overflowing narrow cards */
+  input[type='date'] { min-width: 0; }
+}
+
+@layer utilities {
+  .toss-card {
+    @apply rounded-[22px] bg-surface ring-1 ring-border/70;
+    box-shadow: var(--shadow-card);
+  }
+  .toss-card-hover {
+    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .toss-card-hover:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  .toss-card-hover:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  /* Hero wash — champagne blush fading into the warm canvas */
+  .hero-gradient {
+    background-image: linear-gradient(
+      176deg,
+      hsl(345 48% 95%) 0%,
+      hsl(20 40% 96%) 42%,
+      hsl(340 22% 97%) 100%
+    );
+  }
+  .dark .hero-gradient {
+    background-image: linear-gradient(
+      180deg,
+      hsl(340 28% 13%) 0%,
+      hsl(336 22% 10%) 60%,
+      hsl(336 20% 8%) 100%
+    );
+  }
+
+  /* Soft destination tints for example cards */
+  .tone-sky {
+    background-image: linear-gradient(140deg, hsl(206 100% 97%) 0%, hsl(213 96% 91%) 100%);
+  }
+  .tone-mint {
+    background-image: linear-gradient(140deg, hsl(168 70% 96%) 0%, hsl(164 55% 89%) 100%);
+  }
+  .tone-lilac {
+    background-image: linear-gradient(140deg, hsl(258 80% 97%) 0%, hsl(255 70% 92%) 100%);
+  }
+  .tone-peach {
+    background-image: linear-gradient(140deg, hsl(25 100% 96%) 0%, hsl(20 100% 91%) 100%);
+  }
+  .tone-sand {
+    background-image: linear-gradient(140deg, hsl(45 95% 96%) 0%, hsl(40 85% 90%) 100%);
+  }
+
+  .num {
+    font-feature-settings: 'tnum';
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
