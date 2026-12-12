@@ -39,6 +39,25 @@ describe("브랜드 링크", () => {
     );
   });
 
+  it("머스트잇은 머천트 대표 도메인(bestmore.net) 검색 주소로 이어지고 기본 검색어는 '가방'이다", () => {
+    const mustit = find("mustit");
+    expect(mustit.affiliateBase).toBe(
+      "https://bestmore.net/click.php?m=mustit&a=A100704225&l=9999&l_cd1=3&l_cd2=0&tu=",
+    );
+    expect(keywordFor(mustit, "")).toBe("가방");
+    let url = buildDealUrl(mustit, "");
+    expect(url.startsWith("https://bestmore.net/click.php?m=mustit&a=A100704225")).toBe(true);
+    expect(decodeURIComponent(decodeURIComponent(url))).toContain(
+      "https://m.web.mustit.co.kr/v2/m/search/product?keyword=가방",
+    );
+    url = buildDealUrl(mustit, "루이비통");
+    expect(decodeURIComponent(decodeURIComponent(url))).toContain(
+      "https://m.web.mustit.co.kr/v2/m/search/product?keyword=루이비통",
+    );
+    expect(dealCta(mustit, "가방")).toBe("‘가방’ 찾기");
+    expect(dealSummary(mustit, "가방")).toBe("머스트잇에서 ‘가방’ 검색 결과로 이동해요");
+  });
+
   it("슈마커는 신발 검색어일 때만 통합검색 주소로 이어진다", () => {
     const smk = find("smk");
     for (const keyword of ["스니커즈", "운동화", "구두", "부츠", "샌들", "로퍼", "슬리퍼"]) {
@@ -93,8 +112,8 @@ describe("브랜드 링크", () => {
 });
 
 describe("브랜드 구성", () => {
-  it("18개 브랜드가 3개 분야에 모두 들어 있다", () => {
-    expect(deals).toHaveLength(18);
+  it("19개 브랜드가 3개 분야에 모두 들어 있다", () => {
+    expect(deals).toHaveLength(19);
     for (const category of categories) {
       expect(deals.some((deal) => deal.category === category.id)).toBe(true);
     }
@@ -103,7 +122,7 @@ describe("브랜드 구성", () => {
   it("모다 오페란디는 빠지고, 모바일 추적이 되는 브랜드만 들어 있다", () => {
     const ids = deals.map((deal) => deal.id);
     expect(ids).not.toContain("operandi");
-    for (const id of ["wconcept", "halfclub1", "posty", "arket", "farfetch", "smk", "shein"]) {
+    for (const id of ["wconcept", "halfclub1", "posty", "arket", "farfetch", "mustit", "smk", "shein"]) {
       expect(ids).toContain(id);
     }
   });

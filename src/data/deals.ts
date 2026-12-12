@@ -52,13 +52,14 @@ export const categories: Category[] = [
 
 const A = "A100704225";
 
-/** 딥링크 변환기(링크프라이스 어필리에이트 센터)로 만든 클릭 주소 틀이에요. */
-const base = (code: string) =>
-  `https://linkmoa.kr/click.php?m=${code}&a=${A}&l=9999&l_cd1=3&l_cd2=0&tu=`;
+/** 딥링크 변환기(링크프라이스 어댑터 센터)로 만든 클릭 주소 틀이에요. */
+const base = (code: string, host = "linkmoa.kr") =>
+  `https://${host}/click.php?m=${code}&a=${A}&l=9999&l_cd1=3&l_cd2=0&tu=`;
 
 /**
  * 2026-12-03 링크프라이스(arcana_60 / A100704225)에서 자동승인 신청해 승인된
- * 패션 머천트 중, 모바일 웹 추적이 되고 앱에 넣을 만한 18곳이에요.
+ * 패션 머천트 중, 모바일 웹 추적이 되고 앱에 넣을 만한 18곳에
+ * 2026-12-12 재오픈한 머스트잇(mustit, 명품 편집숍)을 더해 19곳이에요.
  * 모다 오페란디는 광고 효과 인정 기간이 0일이라 넣지 않았어요.
  */
 export const deals: Deal[] = [
@@ -158,6 +159,20 @@ export const deals: Deal[] = [
     badge: "럭셔리 편집숍",
     defaultKeyword: null,
     search: null,
+  },
+  {
+    id: "mustit",
+    name: "머스트잇",
+    category: "global",
+    siteUrl: "https://m.web.mustit.co.kr",
+    // 머스트잇은 머천트 대표 도메인(bestmore.net)으로 만들어야 링크가 살아 있어요.
+    // linkmoa.kr·lase.kr은 '승인되지 않은 링크' 오류가 간헐적으로 나왔어요. (2026-12-12 확인)
+    affiliateBase: base("mustit", "bestmore.net"),
+    shortDesc: "명품 의류·가방·잡화 온라인 편집숍",
+    badge: "명품·편집숍",
+    defaultKeyword: "가방",
+    // 모바일 검색 화면(/v2/m/search/product?keyword=)에서 '가방' 결과 164,717건을 확인했어요. (2026-12-12)
+    search: "https://m.web.mustit.co.kr/v2/m/search/product?keyword={kw}",
   },
   {
     id: "hbx",

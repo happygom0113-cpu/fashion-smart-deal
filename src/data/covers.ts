@@ -6,6 +6,7 @@ import benetton1 from "@/assets/covers/benetton1_cover.webp";
 import arket from "@/assets/covers/arket_cover.webp";
 import stories from "@/assets/covers/stories_cover.webp";
 import farfetch from "@/assets/covers/farfetch_cover.webp";
+import mustit from "@/assets/covers/mustit_cover.webp";
 import hbx from "@/assets/covers/hbx_cover.webp";
 import joseph from "@/assets/covers/joseph_cover.webp";
 import antonioli from "@/assets/covers/antonioli_cover.webp";
@@ -31,6 +32,7 @@ export const dealCovers: Record<string, string> = {
   arket,
   stories,
   farfetch,
+  mustit,
   hbx,
   joseph,
   antonioli,

@@ -72,7 +72,34 @@ https://linkmoa.kr/click.php?m={머천트코드}&a=A100704225&l=9999&l_cd1=3&l_c
 | 쉬인 | `kr.shein.com` | ⚠️ 검색 딥링크는 `risk/challenge`(사람 확인) 화면 → 첫 화면 링크만 사용 |
 | 파페치·스토리즈·조셉·피니쉬라인·안토니올리 | 대표 링크 | ⚠️ 자동화 환경에서는 `Access Denied`(Akamai). 같은 방식으로 확인한 아르켓이 실제 브라우저에서는 정상이어서 IP 차단으로 보이나, 끝까지 확인하지 못했어요 |
 
-## 5. 남은 일
+## 5. 2026-12-12 추가: 머스트잇 (mustit)
+
+링크프라이스 쪽지함의 "머스트잇(mustit) 서비스 재오픈 안내"(12/8 재오픈)를 보고 오늘의 옷장에
+추가했어요.
+
+| 항목 | 확인한 값 |
+|---|---|
+| 머천트 | `mustit` · 최대 커미션 1.05% · 카테고리 패션 · 국내/해외 |
+| 실적 인정 범위 | PC V / MOBILE V / APP(AOS) V / APP(IOS) V · 인정 국가 한국·언어 한국어 |
+| 광고 효과 인정 기간 | 1일 · 정산은 구매 확정 월 기준 익익월 6일 |
+| 승인 상태 | 앱에서 추가할 때 **미승인** → '자동 승인 신청' 후 **승인완료**(비용 없음) |
+| 대표 링크 | `https://bestmore.net/click.php?m=mustit&a=A100704225&l=0000` |
+| 앱에서 쓰는 딥링크 틀 | `https://bestmore.net/click.php?m=mustit&a=A100704225&l=9999&l_cd1=3&l_cd2=0&tu={인코딩}` |
+| 검색 주소 | `https://m.web.mustit.co.kr/v2/m/search/product?keyword={검색어}` |
+
+- **클릭 도메인**: 같은 딥링크를 8회씩 열어 본 결과 `bestmore.net` 8/8 정상,
+  `linkmoa.kr` 4/8 · `lase.kr` 2/8은 `승인되지 않은 링크입니다` 오류 페이지로 떨어졌어요.
+  링크프라이스 공식 '딥링크 변환' 결과도 bestmore.net 형식이라, 머스트잇만 대표 도메인을 써요.
+  (승인 직후에는 bestmore도 오류가 섞였는데, 몇 분 뒤 정상으로 바뀌었어요.)
+- **실제 도착 화면**: 딥링크를 열면 mustit Airbridge(`mustit.airbridge.io`)를 거쳐
+  `m.web.mustit.co.kr/v2/m/search/product?keyword=가방` 으로 이동하고,
+  `가방` 검색 결과 164,667개 · 링크프라이스 파라미터(`utm_source=linkprice`, click_id `A100704225…`)가
+  붙은 화면이 열리는 것을 브라우저로 확인했어요. (2026-12-12)
+- **사이트 주소**: `https://www.mustit.co.kr`은 `m.web.mustit.co.kr`로 넘어가고,
+  www 도메인에 검색 경로를 붙이면 링크가 깨져서 앱에는 모바일 주소(`https://m.web.mustit.co.kr`)를 넣었어요.
+- 모바일 검색창은 iframe 안에 있고 `/v2/m/search/product?keyword=`에서 바로 결과가 나와요.
+
+## 6. 남은 일
 
 - 수동심사 9곳(아디다스·룰루레몬·크록스·스와로브스키·FWRD·미스터포터·LFmall·슬램잼·마이테레사)은
   원하면 신청할 수 있어요. 승인까지 시간이 걸릴 수 있어요.
