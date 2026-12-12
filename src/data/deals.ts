@@ -52,7 +52,7 @@ export const categories: Category[] = [
 
 const A = "A100704225";
 
-/** 딥링크 변환기(링크프라이스 어댑터 센터)로 만든 클릭 주소 틀이에요. */
+/** 딥링크 변환기(링크프라이스 어필리에이트 센터)로 만든 클릭 주소 틀이에요. */
 const base = (code: string, host = "linkmoa.kr") =>
   `https://${host}/click.php?m=${code}&a=${A}&l=9999&l_cd1=3&l_cd2=0&tu=`;
 
@@ -171,7 +171,7 @@ export const deals: Deal[] = [
     shortDesc: "명품 의류·가방·잡화 온라인 편집숍",
     badge: "명품·편집숍",
     defaultKeyword: "가방",
-    // 모바일 검색 화면(/v2/m/search/product?keyword=)에서 '가방' 결과 164,717건을 확인했어요. (2026-12-12)
+    // 모바일 검색 화면(/v2/m/search/product?keyword=)에서 '가방' 검색 결과 16만여 건을 확인했어요. (2026-12-12)
     search: "https://m.web.mustit.co.kr/v2/m/search/product?keyword={kw}",
   },
   {
